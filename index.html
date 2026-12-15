@@ -4,95 +4,158 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hari's trips</title>
-<meta name="claude:search" content="A personal travel home page listing every trip on a timeline grouped by year and month, with a day-by-day list of where each trip goes. Upcoming trips show a countdown and past trips are marked done. Bold vermilion and turmeric colours, like a travel journal or trip log.">
+<meta name="claude:search" content="A personal travel home page with every trip on a timeline grouped by year and month, a full-year calendar with travel days highlighted, mini route maps and a day-by-day list of where each trip goes. Upcoming trips show a countdown and past trips are marked done. Bold vermilion and turmeric colours, like a travel journal or trip log.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Madurai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170d0b);--ink:light-dark(#2a1210,#f6e9e2);--mute:light-dark(#6e4f48,#c8aea5);--red:light-dark(#b3121f,#5e0b12);--deep:light-dark(#7a0c16,#3d070c);--gold:#f4b400;--line:light-dark(#f0dcd4,#3a2420);--card:light-dark(#fff7f2,#21130f);--acc:light-dark(#b3121f,#ff9d8a)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170d0b);--ink:light-dark(#2a1210,#f6e9e2);--mute:light-dark(#6e4f48,#c8aea5);--red:light-dark(#b3121f,#5e0b12);--deep:light-dark(#7a0c16,#3d070c);--gold:#f4b400;--line:light-dark(#f0dcd4,#3a2420);--card:light-dark(#fff7f2,#21130f);--acc:light-dark(#b3121f,#ff9d8a);--cell:light-dark(#f6e8e2,#2c1a16)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hind Madurai",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.08;margin:0;font-weight:700}
-a{color:inherit}
+h1,h2,h3,h4{line-height:1.08;margin:0;font-weight:700}
+a{color:inherit}button{font:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-.hero{background:var(--red);color:#fff;padding:44px 0 36px}
+.hero{background:var(--red);color:#fff;padding:40px 0 34px}
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin-bottom:22px}
 .hero h1{font-size:clamp(36px,6vw,52px)}
-.hero .lead{color:#ffe2d6;font-size:19px;margin:10px 0 26px;max-width:36em}
-.next{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);background:var(--deep);border-radius:16px;padding:24px;text-decoration:none}
-@media(min-width:760px){.next{grid-template-columns:auto minmax(0,1fr) auto;align-items:center}}
-.count b{display:block;font-size:clamp(56px,10vw,88px);line-height:.9;color:var(--gold)}
-.count span{color:#ffd9cc;font-size:15px}
-.next h2{font-size:clamp(24px,3.5vw,34px);margin-bottom:6px}
+.hero .lead{color:#ffe2d6;font-size:18px;margin:6px 0 0;max-width:34em}
+.next{display:grid;grid-template-columns:minmax(0,1fr);background:var(--deep);border-radius:18px;overflow:hidden;text-decoration:none;color:#fff}
+@media(min-width:820px){.next{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.ninfo{padding:26px 26px 24px;display:flex;flex-direction:column;gap:14px}
+.kick{font-size:15px;color:#ffd9cc;font-weight:600}
+.count{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.count b{font-size:clamp(64px,11vw,104px);line-height:.85;color:var(--gold)}
+.count span{color:#ffd9cc;font-size:17px}
+.next h2{font-size:clamp(26px,3.6vw,36px)}
 .next p{margin:0;color:#ffe2d6}
-.next .go{background:var(--gold);color:#2a1a00;font-weight:700;padding:12px 20px;border-radius:999px;white-space:nowrap;justify-self:start}
-.next:hover .go{background:#fff}
-.stats{display:flex;flex-wrap:wrap;gap:10px 32px;margin-top:22px;color:#ffd9cc;font-size:15px}
-.stats b{color:#fff;font-size:22px;margin-right:6px}
+.go{align-self:flex-start;background:var(--gold);color:#2a1a00;font-weight:700;padding:12px 22px;border-radius:999px;min-height:44px}
+.next:hover .go,.next:focus-visible .go{background:#fff}
+.nmap{background:#4f0810;min-height:240px;display:flex}
+.nmap svg{width:100%;height:auto;display:block}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.stats div{border-top:3px solid var(--gold);padding-top:8px}
+.stats b{display:block;font-size:30px;line-height:1}
+.stats span{font-size:14px;color:#ffd9cc}
 </style>
 <header class="hero"><div class="wrap">
- <h1>Hari's trips</h1>
- <p class="lead">Every trip, year by year and day by day: where we're going next and where we've been.</p>
+ <div class="top"><div><h1>Hari's trips</h1><p class="lead">Every trip, year by year and day by day.</p></div></div>
  <div id="next"></div>
  <div class="stats" id="stats"></div>
 </div></header>
 
 <style>
-main{padding:12px 0 40px}
-.year{display:grid;gap:8px 32px;grid-template-columns:minmax(0,1fr);padding:36px 0 8px;border-bottom:1px solid var(--line)}
-@media(min-width:900px){.year{grid-template-columns:150px minmax(0,1fr)}}
-.year>h2{font-size:clamp(40px,6vw,56px);color:var(--acc);position:static}
-@media(min-width:900px){.year>h2{position:sticky;top:16px;align-self:start}}
+.cal{padding:36px 0 8px}
+.cal h2{font-size:clamp(26px,4vw,36px);margin-bottom:4px}
+.cal .sub{color:var(--mute);margin:0 0 18px}
+.yr{margin-bottom:26px}
+.yr h3{font-size:20px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 8px;align-items:center}
+.ml{font-size:13px;font-weight:600;color:var(--mute)}
+.row{display:grid;grid-template-columns:repeat(31,minmax(0,1fr));gap:2px}
+.c{aspect-ratio:1;border-radius:3px;background:var(--cell);display:block;border:0;padding:0}
+.c.x{visibility:hidden}
+.c.t{background:var(--gold);cursor:pointer}
+.c.t.past{background:color-mix(in srgb,var(--gold) 45%,var(--cell))}
+.c.now{outline:2px solid var(--acc);outline-offset:1px}
+.c.t:hover,.c.t:focus-visible{background:var(--red);outline:none}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:12px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tip{font-size:14px;color:var(--mute);min-height:22px;margin-top:6px}
+</style>
+<section class="cal wrap">
+ <h2>Year at a glance</h2>
+ <p class="sub">Every square is a day; travel days are highlighted. Tap one to jump to that trip.</p>
+ <div id="cal"></div>
+ <div class="key"><span><i style="background:var(--gold)"></i>Upcoming travel day</span><span><i style="background:color-mix(in srgb,var(--gold) 45%,var(--cell))"></i>Past travel day</span><span><i style="outline:2px solid var(--acc);background:var(--cell)"></i>Today</span></div>
+ <div class="tip" id="tip" aria-live="polite"></div>
+</section>
+
+<style>
+.bar{position:static;background:var(--bg);border-block:1px solid var(--line);z-index:5}
+@media(min-width:900px){.bar{position:sticky;top:0}}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:10px}
+.bar span{font-weight:700;margin-right:6px}
+.f{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer}
+.f[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.f:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{padding:8px 0 40px}
+.year{display:grid;gap:8px 32px;grid-template-columns:minmax(0,1fr);padding:32px 0 8px;border-bottom:1px solid var(--line)}
+@media(min-width:900px){.year{grid-template-columns:140px minmax(0,1fr)}.year>h2{position:sticky;top:84px;align-self:start}}
+.year>h2{font-size:clamp(40px,6vw,56px);color:var(--acc)}
+.month{margin-bottom:26px}
 .month h3{font-size:22px;margin:0 0 12px;display:flex;align-items:center;gap:12px}
 .month h3::after{content:"";flex:1;height:2px;background:var(--line)}
-.month{margin-bottom:28px}
-.trip{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:16px}
-.thead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
-.thead h4{font-size:24px;margin:0;line-height:1.1}
-.thead p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.trip{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:18px;display:grid;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.trip{grid-template-columns:300px minmax(0,1fr)}}
+.tmap{background:var(--deep);display:flex;flex-direction:column}
+.tmap svg{width:100%;height:auto;display:block}
+.tmap .cap{color:#ffd9cc;font-size:13px;padding:8px 14px 12px}
+.tbody{display:flex;flex-direction:column}
+.thead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-start;justify-content:space-between;padding:18px 20px 12px}
+.thead h4{font-size:26px}
+.thead p{margin:6px 0 0;color:var(--mute);font-size:15px}
 .badge{font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px;white-space:nowrap}
 .badge.up{background:var(--gold);color:#2a1a00}
 .badge.now{background:#1f8a3b;color:#fff}
 .badge.past{background:var(--line);color:var(--mute)}
-.days{list-style:none;margin:0;padding:8px 20px 8px}
-.days li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px dashed var(--line);align-items:baseline}
+.prog{margin:0 20px 6px;height:8px;border-radius:4px;background:var(--cell);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--gold)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding:0 20px 8px}
+.tags span{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.days{list-style:none;margin:0;padding:4px 20px 8px}
+.days li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px dashed var(--line);align-items:start}
 .days li:last-child{border-bottom:0}
-.dd{font-weight:700;line-height:1.1}
-.dd small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.dd{text-align:center;border-radius:10px;background:var(--bg);border:1px solid var(--line);padding:6px 0 5px;line-height:1}
+.dd b{display:block;font-size:22px}
+.dd small{display:block;font-size:12px;color:var(--mute);margin-top:3px}
 .days li.done{opacity:.55}
-.days li.today .dd{color:var(--acc)}
-.days li.today{background:linear-gradient(90deg,color-mix(in srgb,var(--gold) 22%,transparent),transparent)}
-.where{font-size:16px}
-.tfoot{padding:0 20px 18px}
-.open{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;background:var(--red);color:#fff;font-weight:600;text-decoration:none}
-.open:hover{background:var(--deep)}
-.empty{color:var(--mute);padding:8px 0 24px}
+.days li.today .dd{background:var(--gold);border-color:var(--gold);color:#2a1a00}
+.days li.today .dd small{color:#2a1a00}
+.wh b{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-bottom:4px}
+.stops{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:16px;font-weight:500}
+.stops .ar{color:var(--acc);font-weight:700}
+.hl{font-size:14px;color:var(--mute);margin-top:4px}
+.tfoot{padding:6px 20px 20px;margin-top:auto}
+.open{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border-radius:999px;background:var(--red);color:#fff;font-weight:600;text-decoration:none}
+.open:hover,.open:focus-visible{background:var(--deep)}
+.empty{color:var(--mute);padding:28px 0}
 footer{color:var(--mute);font-size:14px;padding:0 0 40px}
 </style>
+<nav class="bar" aria-label="Filter trips"><div class="wrap"><span>Show</span>
+ <button class="f" data-f="all" aria-pressed="true">All trips</button>
+ <button class="f" data-f="up" aria-pressed="false">Upcoming</button>
+ <button class="f" data-f="past" aria-pressed="false">Completed</button>
+</div></nav>
 <main class="wrap" id="list"></main>
-<footer class="wrap">To add a trip, add one entry to the <code>trips</code> list in this page (see README.md in the repository).</footer>
+<footer class="wrap">To add a trip, add one entry to the <code>trips</code> list in this page; see README.md in the repository.</footer>
 
 <script>
 {
-/* ===== Add new trips here. Dates are YYYY-MM-DD. ===== */
+/* ===== Add new trips here. Dates are YYYY-MM-DD. =====
+   days: [date, 'Place → Place → Place', 'optional highlights']
+   route: [[lat, lng, 'Label (optional)'], ...] draws the mini map */
 const trips=[
 {title:'Temple trail of Tamil Nadu',start:'2026-12-18',end:'2026-12-26',from:'Bengaluru',mode:'By car',url:'trips/2026-12-temple-trail/',
- note:'27 temples, 4 Arupadai Veedu, about 2,300 km',
+ tags:['Temples','Road trip','Tamil Nadu','Kerala'],
+ note:'27 temples · 4 Arupadai Veedu · about 2,300 km',
  days:[
- ['2026-12-18','Bengaluru → Thiruttani → Kanchipuram → Mahabalipuram'],
- ['2026-12-19','Mahabalipuram → Thiruvidandai → Pondicherry → Chidambaram'],
- ['2026-12-20','Chidambaram → Gangaikonda Cholapuram → Darasuram → Swamimalai → Thanjavur → Srirangam'],
- ['2026-12-21','Srirangam → Thiruvanaikaval → Trichy Rockfort → Madurai'],
- ['2026-12-22','Madurai: Meenakshi, Thiruparankundram, Azhagar Kovil, Pazhamudircholai'],
- ['2026-12-23','Madurai → Rameswaram → Dhanushkodi'],
- ['2026-12-24','Rameswaram → Kanyakumari → Suchindram → Thiruvananthapuram'],
- ['2026-12-25','Thiruvananthapuram: Padmanabhaswamy, Attukal → Madurai'],
- ['2026-12-26','Madurai → Bengaluru (home)']]}
+ ['2026-12-18','Bengaluru → Thiruttani → Kanchipuram → Mahabalipuram','Thiruttani Murugan · Kamakshi Amman'],
+ ['2026-12-19','Mahabalipuram → Thiruvidandai → Pondicherry → Chidambaram','Shore Temple · Pancha Rathas · Manakula Vinayagar'],
+ ['2026-12-20','Chidambaram → Gangaikonda Cholapuram → Darasuram → Swamimalai → Thanjavur → Srirangam','Nataraja · Swamimalai · Big Temple · Vaikunta Ekadasi'],
+ ['2026-12-21','Srirangam → Thiruvanaikaval → Trichy → Madurai','Ranganathaswamy · Jambukeswarar · Rockfort'],
+ ['2026-12-22','Madurai → Thiruparankundram → Azhagar Kovil → Madurai','Meenakshi · Pazhamudircholai · Palliyarai pooja'],
+ ['2026-12-23','Madurai → Rameswaram → Dhanushkodi','Ramanathaswamy · 22 theerthams · Kothandaramar'],
+ ['2026-12-24','Rameswaram → Kanyakumari → Suchindram → Thiruvananthapuram','Spatika Lingam · Bhagavathy Amman · sunset'],
+ ['2026-12-25','Thiruvananthapuram → Madurai','Padmanabhaswamy · Attukal'],
+ ['2026-12-26','Madurai → Bengaluru','Home']],
+ route:[[12.97,77.59,'Bengaluru'],[13.17,79.60,'Thiruttani'],[12.84,79.70],[12.62,80.19,'Mahabalipuram'],[11.94,79.83,'Pondicherry'],[11.40,79.69,'Chidambaram'],[11.21,79.45],[10.95,79.36],[10.78,79.13,'Thanjavur'],[10.86,78.69,'Trichy'],[9.92,78.12,'Madurai'],[9.29,79.31,'Rameswaram'],[8.08,77.55,'Kanyakumari'],[8.48,76.94,'Thiruvananthapuram'],[9.92,78.12],[11.66,78.15],[12.97,77.59]]}
 ];
 /* ===================================================== */
 
@@ -105,31 +168,68 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fmt=d=>d.getDate()+' '+MON[d.getMonth()].slice(0,3);
 const range=t=>{const a=P(t.start),b=P(t.end);return fmt(a)+(+a===+b?'':' – '+fmt(b))+' '+b.getFullYear()};
 const status=t=>{const a=P(t.start),b=P(t.end);if(today<a)return 'up';if(today>b)return 'past';return 'now'};
-
+const len=t=>Math.round((P(t.end)-P(t.start))/DAY)+1;
+trips.forEach((t,i)=>t.id='trip-'+t.start+'-'+i);
 trips.sort((a,b)=>P(b.start)-P(a.start));
 
-/* next trip */
+/* mini route map, fitted to its own points */
+const map=(t,w,h,labels)=>{
+ if(!t.route||!t.route.length)return '';
+ const la=t.route.map(p=>p[0]),lo=t.route.map(p=>p[1]);
+ const pad=labels?46:18,minA=Math.min(...la),maxA=Math.max(...la),minO=Math.min(...lo),maxO=Math.max(...lo);
+ const k=Math.min((w-2*pad)/((maxO-minO)||1),(h-2*pad)/((maxA-minA)||1));
+ const ox=(w-(maxO-minO)*k)/2,oy=(h-(maxA-minA)*k)/2;
+ const X=p=>(ox+(p[1]-minO)*k).toFixed(1),Y=p=>(oy+(maxA-p[0])*k).toFixed(1);
+ let s='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Route map for '+esc(t.title)+'">';
+ s+='<polyline points="'+t.route.map(p=>X(p)+','+Y(p)).join(' ')+'" fill="none" stroke="#f4b400" stroke-width="'+(labels?4:3)+'" stroke-linejoin="round" stroke-linecap="round"/>';
+ t.route.forEach((p,i)=>{const end=i===0;s+='<circle cx="'+X(p)+'" cy="'+Y(p)+'" r="'+(end?6:(p[2]?4:2.5))+'" fill="'+(end?'#fff':'#ffd6c8')+'"/>';
+  if(labels&&p[2]&&i<t.route.length-1){const right=+X(p)<w*0.55;s+='<text x="'+(+X(p)+(right?9:-9))+'" y="'+(+Y(p)+4)+'" text-anchor="'+(right?'start':'end')+'" font-size="12" font-weight="600" fill="#fff" font-family="Hind Madurai,sans-serif">'+esc(p[2])+'</text>'}});
+ return s+'</svg>'};
+
+/* hero: next trip */
 const up=trips.filter(t=>status(t)!=='past').sort((a,b)=>P(a.start)-P(b.start));
 const nx=document.getElementById('next');
 if(up.length){const t=up[0],s=status(t);const n=Math.round((P(t.start)-today)/DAY);
- const big=s==='now'?'Day '+(Math.round((today-P(t.start))/DAY)+1):(n===1?'1':n);
- const lab=s==='now'?'on the trip now':(n===1?'day to go':'days to go');
- nx.innerHTML='<a class="next" href="'+esc(t.url)+'"><div class="count"><b>'+big+'</b><span>'+lab+'</span></div><div><h2>'+esc(t.title)+'</h2><p>'+range(t)+' · from '+esc(t.from)+' · '+esc(t.mode)+'</p></div><span class="go">Open plan →</span></a>'}
-else nx.innerHTML='<div class="next"><div><h2>No upcoming trip yet</h2><p>Time to plan the next one.</p></div></div>';
+ const big=s==='now'?'Day '+(Math.round((today-P(t.start))/DAY)+1):n;
+ const lab=s==='now'?'of '+len(t)+', you are on the road':(n===1?'day to go':'days to go');
+ nx.innerHTML='<a class="next" href="'+esc(t.url||'#'+t.id)+'"><div class="ninfo"><span class="kick">'+(s==='now'?'Happening now':'Next trip')+'</span><div class="count"><b>'+big+'</b><span>'+lab+'</span></div><h2>'+esc(t.title)+'</h2><p>'+range(t)+' · '+len(t)+' days · from '+esc(t.from)+' · '+esc(t.mode)+'</p><span class="go">Open plan →</span></div><div class="nmap">'+map(t,420,300,true)+'</div></a>'}
+else nx.innerHTML='<div class="next"><div class="ninfo"><span class="kick">Next trip</span><h2>Nothing planned yet</h2><p>Time to plan the next one.</p></div></div>';
 
 const nPast=trips.filter(t=>status(t)==='past').length;
-const nDays=trips.reduce((s,t)=>s+Math.round((P(t.end)-P(t.start))/DAY)+1,0);
-document.getElementById('stats').innerHTML='<span><b>'+trips.length+'</b>'+(trips.length===1?'trip':'trips')+'</span><span><b>'+(trips.length-nPast)+'</b>upcoming</span><span><b>'+nPast+'</b>completed</span><span><b>'+nDays+'</b>days on the road</span>';
+const nDays=trips.reduce((s,t)=>s+len(t),0);
+const places=new Set();trips.forEach(t=>t.days.forEach(d=>d[1].split('→').forEach(x=>places.add(x.trim()))));
+document.getElementById('stats').innerHTML=[[trips.length,trips.length===1?'trip':'trips'],[trips.length-nPast,'upcoming'],[nDays,'days on the road'],[places.size,'places']].map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
 
-/* timeline: year → month → trip → days */
-const by={};
-trips.forEach(t=>{const d=P(t.start),y=d.getFullYear(),m=d.getMonth();((by[y]=by[y]||{})[m]=by[y][m]||[]).push(t)});
-const years=Object.keys(by).sort((a,b)=>b-a);
+/* year calendar */
+const dayMap={};trips.forEach(t=>t.days.forEach((d,i)=>{dayMap[d[0]]={t,i,where:d[1]}}));
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const yset=new Set(trips.map(t=>P(t.start).getFullYear()));yset.add(today.getFullYear());
+document.getElementById('cal').innerHTML=[...yset].sort((a,b)=>b-a).map(y=>'<div class="yr"><h3>'+y+'</h3><div class="grid">'+MON.map((m,mi)=>{const n=new Date(y,mi+1,0).getDate();let r='';for(let d=1;d<=31;d++){if(d>n){r+='<i class="c x"></i>';continue}const dt=new Date(y,mi,d),k=iso(dt),hit=dayMap[k];const cls='c'+(hit?' t'+(dt<today?' past':''):'')+(+dt===+today?' now':'');
+ r+=hit?'<button class="'+cls+'" data-k="'+k+'" aria-label="'+d+' '+m+': '+esc(hit.t.title)+', day '+(hit.i+1)+'"></button>':'<i class="'+cls+'" title="'+d+' '+m+'"></i>'}
+ return '<span class="ml">'+m.slice(0,3)+'</span><div class="row">'+r+'</div>'}).join('')+'</div></div>').join('');
+const tip=document.getElementById('tip');
+document.getElementById('cal').addEventListener('mouseover',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){const h=dayMap[k];tip.textContent=fmt(P(k))+' · '+h.t.title+' · Day '+(h.i+1)+': '+h.where}});
+document.getElementById('cal').addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;const h=dayMap[k];tip.textContent=fmt(P(k))+' · '+h.t.title+' · Day '+(h.i+1)+': '+h.where;setFilter('all');const el=document.getElementById(h.t.id+'-d'+h.i)||document.getElementById(h.t.id);if(el)el.scrollIntoView({block:'center'})});
+
+/* timeline */
 const card=t=>{const s=status(t);const lab={up:'Upcoming',now:'On the trip now',past:'Completed'}[s];
- return '<article class="trip"><div class="thead"><div><h4>'+esc(t.title)+'</h4><p>'+range(t)+' · '+t.days.length+' days · from '+esc(t.from)+' · '+esc(t.mode)+(t.note?' · '+esc(t.note):'')+'</p></div><span class="badge '+s+'">'+lab+'</span></div><ol class="days">'+
- t.days.map((x,i)=>{const d=P(x[0]);const c=d<today?'done':(+d===+today?'today':'');return '<li class="'+c+'"><span class="dd">'+fmt(d)+'<small>'+WD[d.getDay()]+' · Day '+(i+1)+'</small></span><span class="where">'+esc(x[1])+'</span></li>'}).join('')+
- '</ol>'+(t.url?'<div class="tfoot"><a class="open" href="'+esc(t.url)+'">Open full plan →</a></div>':'')+'</article>'};
-document.getElementById('list').innerHTML=years.length?years.map(y=>'<section class="year" id="y'+y+'"><h2>'+y+'</h2><div>'+Object.keys(by[y]).sort((a,b)=>b-a).map(m=>'<div class="month"><h3>'+MON[m]+'</h3>'+by[y][m].map(card).join('')+'</div>').join('')+'</div></section>').join(''):'<p class="empty">No trips yet.</p>';
+ const done=s==='past'?100:s==='up'?0:Math.round((today-P(t.start))/DAY/len(t)*100);
+ return '<article class="trip" id="'+t.id+'" data-s="'+(s==='past'?'past':'up')+'"><div class="tmap">'+map(t,300,300,false)+'<span class="cap">'+esc(t.from)+' · '+esc(t.mode)+'</span></div><div class="tbody"><div class="thead"><div><h4>'+esc(t.title)+'</h4><p>'+range(t)+' · '+len(t)+' days'+(t.note?' · '+esc(t.note):'')+'</p></div><span class="badge '+s+'">'+lab+'</span></div>'+
+ (s==='now'?'<div class="prog" aria-label="'+done+'% done"><i style="width:'+done+'%"></i></div>':'')+
+ (t.tags?'<div class="tags">'+t.tags.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>':'')+
+ '<ol class="days">'+t.days.map((x,i)=>{const d=P(x[0]);const c=d<today?'done':(+d===+today?'today':'');
+  return '<li class="'+c+'" id="'+t.id+'-d'+i+'"><span class="dd"><b>'+d.getDate()+'</b><small>'+WD[d.getDay()]+'</small></span><div class="wh"><b>Day '+(i+1)+' · '+fmt(d)+'</b><div class="stops">'+x[1].split('→').map(p=>'<span>'+esc(p.trim())+'</span>').join('<span class="ar">→</span>')+'</div>'+(x[2]?'<div class="hl">'+esc(x[2])+'</div>':'')+'</div></li>'}).join('')+
+ '</ol>'+(t.url?'<div class="tfoot"><a class="open" href="'+esc(t.url)+'">Open full plan →</a></div>':'')+'</div></article>'};
+
+const list=document.getElementById('list');
+const render=f=>{const ts=trips.filter(t=>f==='all'||(f==='past'?status(t)==='past':status(t)!=='past'));
+ const by={};ts.forEach(t=>{const d=P(t.start),y=d.getFullYear(),m=d.getMonth();((by[y]=by[y]||{})[m]=by[y][m]||[]).push(t)});
+ const ys=Object.keys(by).sort((a,b)=>b-a);
+ list.innerHTML=ys.length?ys.map(y=>'<section class="year"><h2>'+y+'</h2><div>'+Object.keys(by[y]).sort((a,b)=>b-a).map(m=>'<div class="month"><h3>'+MON[m]+'</h3>'+by[y][m].map(card).join('')+'</div>').join('')+'</div></section>').join(''):'<p class="empty">'+(f==='past'?'No completed trips yet. They will show up here automatically after each trip ends.':'No upcoming trips. Time to plan one!')+'</p>'};
+const btns=[...document.querySelectorAll('.f')];
+const setFilter=f=>{btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===f)));render(f)};
+btns.forEach(b=>b.addEventListener('click',()=>setFilter(b.dataset.f)));
+render('all');
 }
 </script>
 </body>
