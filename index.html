@@ -112,7 +112,7 @@ footer{color:var(--mute);font-size:14px;padding:0 0 40px}
 {
 /* ===== Add new trips here. Dates are YYYY-MM-DD. =====
    days: [date, 'Place → Place → Place', 'optional highlights']
-   route: [[lat, lng, 'Label (optional)', 'l'|'r'|'u' label side (optional)], ...] draws the mini map */
+   route: [[lat, lng, 'Label', 'l'|'r'|'u' side or '', 'date/time shown under the label'], ...] draws the mini map */
 const trips=[
 {title:'Temple trail of Tamil Nadu',start:'2026-12-18',end:'2026-12-26',from:'Bengaluru',mode:'By car',url:'trips/2026-12-temple-trail/',
  tags:['Temples','Road trip','Tamil Nadu','Kerala'],
@@ -127,7 +127,7 @@ const trips=[
  ['2026-12-24','Rameswaram → Kanyakumari → Suchindram → Thiruvananthapuram','Spatika Lingam · Bhagavathy Amman · sunset'],
  ['2026-12-25','Thiruvananthapuram → Madurai','Padmanabhaswamy · Attukal'],
  ['2026-12-26','Madurai → Bengaluru','Home']],
- route:[[12.97,77.59,'Bengaluru','l'],[13.17,79.60,'Thiruttani','u'],[12.84,79.70],[12.62,80.19,'Mahabalipuram'],[11.94,79.83,'Pondicherry'],[11.40,79.69,'Chidambaram'],[11.21,79.45],[10.95,79.36],[10.78,79.13,'Thanjavur','r'],[10.86,78.69,'Trichy','l'],[9.92,78.12,'Madurai'],[9.29,79.31,'Rameswaram'],[8.08,77.55,'Kanyakumari'],[8.48,76.94,'Thiruvananthapuram'],[9.92,78.12],[11.66,78.15],[12.97,77.59]]},
+ route:[[12.97,77.59,'Bengaluru','l','18 Dec, 11 AM'],[13.17,79.60,'Thiruttani','u','18 Dec, 3:30 PM'],[12.84,79.70],[12.62,80.19,'Mahabalipuram','','18–19 Dec'],[11.94,79.83,'Pondicherry','','19 Dec, 4:30 PM'],[11.40,79.69,'Chidambaram','','19–20 Dec'],[11.21,79.45],[10.95,79.36],[10.78,79.13,'Thanjavur','r','20 Dec, 3 PM'],[10.86,78.69,'Trichy','l','20–21 Dec'],[9.92,78.12,'Madurai','','21–22 Dec'],[9.29,79.31,'Rameswaram','','23 Dec'],[8.08,77.55,'Kanyakumari','','24 Dec, 4 PM'],[8.48,76.94,'Thiruvananthapuram','','24–25 Dec'],[9.92,78.12],[11.66,78.15],[12.97,77.59]]},
 {title:'Gokarna',start:'2026-08-24',end:'2026-08-26',from:'Bengaluru',mode:'By car',url:'',
  tags:['Temples','Beaches','Trekking','Karnataka coast'],
  note:'Night of 25 Aug at Denissons Beach Resort, Baad (near Kumta)',
@@ -135,7 +135,7 @@ const trips=[
  ['2026-08-24','Bengaluru → Chitradurga → Hubballi → Gokarna','Long drive to the coast · night stay in Gokarna'],
  ['2026-08-25','Gokarna: Mahabaleshwar Temple → Mahaganapati Temple → Kudle Beach → Om Beach','Atmalinga darshan · beach trek along the Gokarna coast · night at Denissons Beach Resort'],
  ['2026-08-26','Denissons Beach Resort → Murudeshwar → Shivamogga → Bengaluru','Check out · Murudeshwar Shiva statue · drive home']],
- route:[[12.97,77.59,'Bengaluru','r'],[14.23,76.40,'Chitradurga','r'],[15.36,75.12,'Hubballi','r'],[14.55,74.32,'Gokarna','l'],[14.47,74.38,'Denissons, Baad','r'],[14.09,74.48,'Murudeshwar','l'],[13.93,75.57,'Shivamogga','r'],[12.97,77.59]]}
+ route:[[12.97,77.59,'Bengaluru','r','24 Aug'],[14.23,76.40,'Chitradurga','r','24 Aug'],[15.36,75.12,'Hubballi','r','24 Aug'],[14.55,74.32,'Gokarna','l','24–25 Aug'],[14.47,74.38,'Denissons, Baad','r','25 Aug night'],[14.09,74.48,'Murudeshwar','l','26 Aug'],[13.93,75.57,'Shivamogga','r','26 Aug'],[12.97,77.59]]}
 ];
 /* ===================================================== */
 
@@ -163,7 +163,7 @@ const map=(t,w,h,labels)=>{
  let s='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Route map for '+esc(t.title)+'">';
  s+='<polyline points="'+t.route.map(p=>X(p)+','+Y(p)).join(' ')+'" fill="none" stroke="#f4b400" stroke-width="'+(labels?4:3)+'" stroke-linejoin="round" stroke-linecap="round"/>';
  t.route.forEach((p,i)=>{const end=i===0;s+='<circle cx="'+X(p)+'" cy="'+Y(p)+'" r="'+(end?6:(p[2]?4:2.5))+'" fill="'+(end?'#fff':'#ffd6c8')+'"/>';
-  if(labels&&p[2]&&i<t.route.length-1){const sd=p[3]||(+X(p)<w*0.55?'r':'l');s+='<text x="'+(+X(p)+(sd==='r'?9:sd==='l'?-9:0))+'" y="'+(+Y(p)+(sd==='u'?-10:4))+'" text-anchor="'+(sd==='r'?'start':sd==='l'?'end':'middle')+'" font-size="14" font-weight="600" fill="#fff" font-family="Hind Madurai,sans-serif">'+esc(p[2])+'</text>'}});
+  if(labels&&p[2]&&i<t.route.length-1){const sd=p[3]||(+X(p)<w*0.55?'r':'l');const tx=(+X(p)+(sd==='r'?9:sd==='l'?-9:0)),ty=(+Y(p)+(sd==='u'?(p[4]?-24:-10):(p[4]?-2:4))),an=(sd==='r'?'start':sd==='l'?'end':'middle');s+='<text x="'+tx+'" y="'+ty+'" text-anchor="'+an+'" font-size="14" font-weight="600" fill="#fff" font-family="Hind Madurai,sans-serif">'+esc(p[2])+'</text>';if(p[4])s+='<text x="'+tx+'" y="'+(ty+14)+'" text-anchor="'+an+'" font-size="11.5" font-weight="600" fill="#f4b400" font-family="Hind Madurai,sans-serif">'+esc(p[4])+'</text>'}});
  return s+'</svg>'};
 
 /* hero: next trip */
