@@ -140,7 +140,7 @@ footer{color:var(--mute);font-size:14px;padding:0 0 40px}
 {
 /* ===== Add new trips here. Dates are YYYY-MM-DD. =====
    days: [date, 'Place → Place → Place', 'optional highlights']
-   route: [[lat, lng, 'Label (optional)'], ...] draws the mini map */
+   route: [[lat, lng, 'Label (optional)', 'l'|'r'|'u' label side (optional)], ...] draws the mini map */
 const trips=[
 {title:'Temple trail of Tamil Nadu',start:'2026-12-18',end:'2026-12-26',from:'Bengaluru',mode:'By car',url:'trips/2026-12-temple-trail/',
  tags:['Temples','Road trip','Tamil Nadu','Kerala'],
@@ -155,7 +155,7 @@ const trips=[
  ['2026-12-24','Rameswaram → Kanyakumari → Suchindram → Thiruvananthapuram','Spatika Lingam · Bhagavathy Amman · sunset'],
  ['2026-12-25','Thiruvananthapuram → Madurai','Padmanabhaswamy · Attukal'],
  ['2026-12-26','Madurai → Bengaluru','Home']],
- route:[[12.97,77.59,'Bengaluru'],[13.17,79.60,'Thiruttani'],[12.84,79.70],[12.62,80.19,'Mahabalipuram'],[11.94,79.83,'Pondicherry'],[11.40,79.69,'Chidambaram'],[11.21,79.45],[10.95,79.36],[10.78,79.13,'Thanjavur'],[10.86,78.69,'Trichy'],[9.92,78.12,'Madurai'],[9.29,79.31,'Rameswaram'],[8.08,77.55,'Kanyakumari'],[8.48,76.94,'Thiruvananthapuram'],[9.92,78.12],[11.66,78.15],[12.97,77.59]]}
+ route:[[12.97,77.59,'Bengaluru','l'],[13.17,79.60,'Thiruttani','u'],[12.84,79.70],[12.62,80.19,'Mahabalipuram'],[11.94,79.83,'Pondicherry'],[11.40,79.69,'Chidambaram'],[11.21,79.45],[10.95,79.36],[10.78,79.13,'Thanjavur','r'],[10.86,78.69,'Trichy','l'],[9.92,78.12,'Madurai'],[9.29,79.31,'Rameswaram'],[8.08,77.55,'Kanyakumari'],[8.48,76.94,'Thiruvananthapuram'],[9.92,78.12],[11.66,78.15],[12.97,77.59]]}
 ];
 /* ===================================================== */
 
@@ -176,14 +176,14 @@ trips.sort((a,b)=>P(b.start)-P(a.start));
 const map=(t,w,h,labels)=>{
  if(!t.route||!t.route.length)return '';
  const la=t.route.map(p=>p[0]),lo=t.route.map(p=>p[1]);
- const pad=labels?46:18,minA=Math.min(...la),maxA=Math.max(...la),minO=Math.min(...lo),maxO=Math.max(...lo);
+ const pad=labels?70:18,minA=Math.min(...la),maxA=Math.max(...la),minO=Math.min(...lo),maxO=Math.max(...lo);
  const k=Math.min((w-2*pad)/((maxO-minO)||1),(h-2*pad)/((maxA-minA)||1));
  const ox=(w-(maxO-minO)*k)/2,oy=(h-(maxA-minA)*k)/2;
  const X=p=>(ox+(p[1]-minO)*k).toFixed(1),Y=p=>(oy+(maxA-p[0])*k).toFixed(1);
  let s='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Route map for '+esc(t.title)+'">';
  s+='<polyline points="'+t.route.map(p=>X(p)+','+Y(p)).join(' ')+'" fill="none" stroke="#f4b400" stroke-width="'+(labels?4:3)+'" stroke-linejoin="round" stroke-linecap="round"/>';
  t.route.forEach((p,i)=>{const end=i===0;s+='<circle cx="'+X(p)+'" cy="'+Y(p)+'" r="'+(end?6:(p[2]?4:2.5))+'" fill="'+(end?'#fff':'#ffd6c8')+'"/>';
-  if(labels&&p[2]&&i<t.route.length-1){const right=+X(p)<w*0.55;s+='<text x="'+(+X(p)+(right?9:-9))+'" y="'+(+Y(p)+4)+'" text-anchor="'+(right?'start':'end')+'" font-size="12" font-weight="600" fill="#fff" font-family="Hind Madurai,sans-serif">'+esc(p[2])+'</text>'}});
+  if(labels&&p[2]&&i<t.route.length-1){const sd=p[3]||(+X(p)<w*0.55?'r':'l');s+='<text x="'+(+X(p)+(sd==='r'?9:sd==='l'?-9:0))+'" y="'+(+Y(p)+(sd==='u'?-10:4))+'" text-anchor="'+(sd==='r'?'start':sd==='l'?'end':'middle')+'" font-size="14" font-weight="600" fill="#fff" font-family="Hind Madurai,sans-serif">'+esc(p[2])+'</text>'}});
  return s+'</svg>'};
 
 /* hero: next trip */
@@ -192,7 +192,7 @@ const nx=document.getElementById('next');
 if(up.length){const t=up[0],s=status(t);const n=Math.round((P(t.start)-today)/DAY);
  const big=s==='now'?'Day '+(Math.round((today-P(t.start))/DAY)+1):n;
  const lab=s==='now'?'of '+len(t)+', you are on the road':(n===1?'day to go':'days to go');
- nx.innerHTML='<a class="next" href="'+esc(t.url||'#'+t.id)+'"><div class="ninfo"><span class="kick">'+(s==='now'?'Happening now':'Next trip')+'</span><div class="count"><b>'+big+'</b><span>'+lab+'</span></div><h2>'+esc(t.title)+'</h2><p>'+range(t)+' · '+len(t)+' days · from '+esc(t.from)+' · '+esc(t.mode)+'</p><span class="go">Open plan →</span></div><div class="nmap">'+map(t,420,300,true)+'</div></a>'}
+ nx.innerHTML='<a class="next" href="'+esc(t.url||'#'+t.id)+'"><div class="ninfo"><span class="kick">'+(s==='now'?'Happening now':'Next trip')+'</span><div class="count"><b>'+big+'</b><span>'+lab+'</span></div><h2>'+esc(t.title)+'</h2><p>'+range(t)+' · '+len(t)+' days · from '+esc(t.from)+' · '+esc(t.mode)+'</p><span class="go">Open plan →</span></div><div class="nmap">'+map(t,440,440,true)+'</div></a>'}
 else nx.innerHTML='<div class="next"><div class="ninfo"><span class="kick">Next trip</span><h2>Nothing planned yet</h2><p>Time to plan the next one.</p></div></div>';
 
 const nPast=trips.filter(t=>status(t)==='past').length;
