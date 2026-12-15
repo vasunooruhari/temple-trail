@@ -171,7 +171,7 @@ const up=trips.filter(t=>status(t)!=='past').sort((a,b)=>P(a.start)-P(b.start));
 const nx=document.getElementById('next');
 if(up.length){const t=up[0],s=status(t);const n=Math.round((P(t.start)-today)/DAY);
  const when=s==='now'?'Day '+(Math.round((today-P(t.start))/DAY)+1)+' of '+len(t)+', on the road now':(n===0?'Starts today':n===1?'Starts tomorrow':'Starts in '+n+' days');
- nx.innerHTML='<a class="next" href="'+esc(t.url||'#'+t.id)+'"><div class="ninfo"><span class="kick">'+(s==='now'?'Happening now':'Next trip')+' · '+when+'</span><h2>'+esc(t.title)+'</h2><p class="dates">'+range(t)+'</p><p>'+len(t)+' days · from '+esc(t.from)+' · '+esc(t.mode)+(t.note?' · '+esc(t.note):'')+'</p><span class="go">Open plan →</span></div><div class="nmap">'+map(t,440,440,true)+'</div></a>'}
+ nx.innerHTML='<a class="next" href="'+esc(t.url||'#'+t.id)+'"><div class="ninfo"><span class="kick">'+(s==='now'?'Happening now':'Next trip')+' · '+when+'</span><h2>'+esc(t.title)+'</h2><p class="dates">'+range(t)+'</p><p>'+len(t)+' days · from '+esc(t.from)+' · '+esc(t.mode)+(t.note?' · '+esc(t.note):'')+'</p><span class="go">Open plan →</span></div><div class="nmap">'+map(t,440,600,true)+'</div></a>'}
 else nx.innerHTML='<div class="next"><div class="ninfo"><span class="kick">Next trip</span><h2>Nothing planned yet</h2><p>Time to plan the next one.</p></div></div>';
 
 const nPast=trips.filter(t=>status(t)==='past').length;
