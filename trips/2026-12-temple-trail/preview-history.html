@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview: temple history and longer descriptions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Madurai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170d0b);--ink:light-dark(#2a1210,#f6e9e2);--mute:light-dark(#6e4f48,#c8aea5);--red:light-dark(#b3121f,#5e0b12);--deep:light-dark(#7a0c16,#3d070c);--gold:#f4b400;--line:light-dark(#f0dcd4,#3a2420);--card:light-dark(#fff7f2,#21130f);--chip:light-dark(#fde9b0,#4a3608);--chipink:light-dark(#5a3d00,#ffe08a);--acc:light-dark(#b3121f,#ff9d8a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hind Madurai",system-ui,sans-serif}
+h1,h2,h3,h4{line-height:1.1;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{background:var(--red);color:#fff;padding:26px 0}
+.top h1{font-size:clamp(26px,4vw,36px)}
+.top p{margin:6px 0 0;color:#ffe2d6}
+.list{display:grid;gap:22px;padding:28px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.card{grid-template-columns:360px minmax(0,1fr)}}
+.gimg{position:relative;min-height:320px;background:var(--deep)}
+.gimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.gimg .n{position:absolute;top:12px;left:12px;background:var(--gold);color:#2a1a00;font-weight:700;font-size:15px;border-radius:999px;padding:3px 12px}
+.gimg .tm{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.62);color:#fff;font-weight:600;font-size:14px;border-radius:999px;padding:3px 12px}
+.gimg .nm{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 12px;background:linear-gradient(transparent,rgba(20,4,6,.9));color:#fff}
+.gimg .nm small{display:block;font-size:13px;color:#ffd9cc}
+.gimg .nm b{font-size:21px;line-height:1.15;display:block}
+.body{padding:20px 22px 22px}
+.body h3{font-size:26px;margin-bottom:10px}
+.body h4{font-size:15px;color:var(--acc);margin:18px 0 8px;font-weight:700}
+.body p{margin:0 0 10px}
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--gold);margin-left:6px}
+.tl li{position:relative;padding:0 0 10px 18px;font-size:16px}
+.tl li::before{content:"";position:absolute;left:-8px;top:8px;width:13px;height:13px;border-radius:50%;background:var(--card);border:3px solid var(--gold)}
+.tl b{display:block;font-size:14px;color:var(--mute)}
+.miss{margin:0;padding-left:20px;font-size:16px}
+.miss li{margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 10px}
+.chips span{background:var(--chip);color:var(--chipink);font-size:14px;font-weight:600;padding:3px 10px;border-radius:999px}
+.hrs{font-size:14px;color:var(--mute);margin:0 0 12px}
+.photo{display:inline-flex;align-items:center;font-weight:600;font-size:15px;text-decoration:none;border:2px solid var(--red);color:var(--red);padding:8px 14px;border-radius:999px;min-height:44px}
+.credit{font-size:12px;color:var(--mute);margin:12px 0 0}.credit a{color:var(--mute)}
+.note{color:var(--mute);font-size:15px;padding:0 0 32px;max-width:60em}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><h1>Preview: longer descriptions and history</h1><p>Three sample temples. If you like this, all 27 temples in the full plan get the same.</p></div></header>
+<main class="wrap"><div class="list">
+
+<article class="card">
+ <div class="gimg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Murugan_by_Raja_Ravi_Varma.jpg?width=640" alt="Painting of Lord Murugan with Valli and Deivanai on his peacock"><span class="n">1</span><span class="tm">18 Dec · 3:30 PM</span><div class="nm"><small>Deity</small><b>Lord Murugan (Subramaniya Swamy) with Valli and Deivanai</b></div></div>
+ <div class="body">
+  <h3>Thiruttani Murugan Temple</h3>
+  <h4>About the temple</h4>
+  <p>Thiruttani is the 5th of Murugan's six sacred abodes, the Arupadai Veedu. Tradition says Murugan came to this hill after his battle with the demon Surapadman to let his anger cool. For that reason, the Soorasamharam (demon-slaying) festival held at other Murugan temples is not performed here, and Murugan is worshipped in a calm, peaceful form. This is also where he is believed to have married Valli, the tribal girl, and her wedding is celebrated every year in the Masi festival.</p>
+  <p>The temple sits on a hilltop reached by 365 steps, one for each day of the year, which is why the famous step festival is held here on New Year's Eve.</p>
+  <h4>History</h4>
+  <ul class="tl">
+   <li><b>Sangam era (around 2,000 years ago)</b>Praised in the Tirumurugatruppadai by the poet Nakkeerar, one of the oldest Tamil poems about Murugan.</li>
+   <li><b>10th century</b>Inscriptions from the Chola king Parantaka I record gifts of land, gold and cattle for lamps and offerings.</li>
+   <li><b>1365</b>A Vijayanagara inscription of Kampanna Udayar records a gift for a temple festival.</li>
+   <li><b>15th century</b>Saint Arunagirinathar sang his Thiruppugazh hymns to the Murugan of Thiruttani.</li>
+   <li><b>18th–19th century</b>The composer Muthuswami Dikshitar sang to Murugan here, and Ramalinga Swamigal also praised the temple.</li>
+   <li><b>Today</b>The Aadi Krithigai festival and the 31 December step festival draw lakhs of devotees.</li>
+  </ul>
+  <h4>Don't miss</h4>
+  <ul class="miss"><li>The view over the town and the Saravana Poigai tank from the hilltop</li><li>The separate shrines of Valli and Deivanai</li><li>The elephant figures, which all face east</li></ul>
+  <div class="chips"><span>Special darshan ticket</span><span>Hilltop, drive up</span></div>
+  <p class="hrs">Hours: open 6 AM – 8:30 PM</p>
+  <a class="photo" href="https://www.google.com/maps/search/?api=1&query=Thiruttani%20Murugan%20Temple&query_place_id=ChIJG5fTvx-lUjoRjLPTMu7nMI4" target="_blank" rel="noopener">See temple photos on Google Maps ↗</a>
+  <p class="credit">Image: Raja Ravi Varma, Sri Shanmukha Subrahmanya Swami, via <a href="https://commons.wikimedia.org/wiki/File:Murugan_by_Raja_Ravi_Varma.jpg">Wikimedia Commons</a></p>
+ </div>
+</article>
+
+<article class="card">
+ <div class="gimg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Shiva_Nataraja_Mus%C3%A9e_Guimet_25972.jpg?width=640" alt="Chola bronze of Shiva Nataraja dancing"><span class="n">8</span><span class="tm">20 Dec · 6:00 AM</span><div class="nm"><small>Deity</small><b>Lord Shiva as Nataraja, the cosmic dancer</b></div></div>
+ <div class="body">
+  <h3>Thillai Nataraja Temple, Chidambaram</h3>
+  <h4>About the temple</h4>
+  <p>Here Shiva is worshipped as Nataraja, performing the Ananda Tandava, the dance of bliss, in the golden hall called the Chit Sabha or Pon Ambalam. It is the Pancha Bhoota temple for space (akasha). Beside the dancing Nataraja is the "Chidambara Rahasyam": a curtain is drawn back to show an empty space hung with golden vilva leaves, standing for God without form.</p>
+  <p>The area was once a forest of thillai (mangrove) trees, which gives the temple its name. In one courtyard you can also see Govindaraja Perumal, Vishnu reclining, one of the 108 Divya Desams, so Shiva and Vishnu are worshipped side by side.</p>
+  <h4>History</h4>
+  <ul class="tl">
+   <li><b>Early 10th century</b>The earliest firm records of the Shiva temple date to the Chola king Aditya I. Chidambaram was an early Chola capital and Nataraja was the Chola family deity.</li>
+   <li><b>10th century</b>The golden roof of the Chit Sabha is credited to Parantaka Chola I.</li>
+   <li><b>11th–13th century</b>Later Chola kings, including Kulothunga I, II and III and Vikrama Chola, expanded the temple greatly.</li>
+   <li><b>13th–16th century</b>Pallava, Pandya and Vijayanagara rulers added the four great gopurams. The east gopuram shows all 108 dance poses (karanas) of the Natya Shastra, the basis of Bharatanatyam.</li>
+   <li><b>Today</b>The temple is still run by the hereditary Podhu Dikshitar priests, and Arudra Darshan in Margazhi is its biggest festival.</li>
+  </ul>
+  <h4>Don't miss</h4>
+  <ul class="miss"><li>The 108 Bharatanatyam poses carved in the east gopuram passage</li><li>The golden roof of the Chit Sabha</li><li>The Shivaganga tank and the thousand-pillar hall</li></ul>
+  <div class="chips"><span>No phones inside</span><span>Space element</span></div>
+  <p class="hrs">Hours: 6 AM – 12 PM, 5 – 10 PM</p>
+  <a class="photo" href="https://www.google.com/maps/search/?api=1&query=Thillai%20Nataraja%20Temple&query_place_id=ChIJURnRn7LDVDoRv5zyrFLdeYQ" target="_blank" rel="noopener">See temple photos on Google Maps ↗</a>
+  <p class="credit">Image: Chola bronze of Nataraja, 11th century, Musée Guimet, via <a href="https://commons.wikimedia.org/wiki/File:Shiva_Nataraja_Mus%C3%A9e_Guimet_25972.jpg">Wikimedia Commons</a></p>
+ </div>
+</article>
+
+<article class="card">
+ <div class="gimg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Vishnu_rests_on_the_serpent_Ananta_while_Brahma_appears_within_a_lotus_flower_emitting_from_Vishnu's_navel.jpg?width=640" alt="Painting of Vishnu reclining on the serpent Ananta"><span class="n">26</span><span class="tm">25 Dec · 3:30 AM</span><div class="nm"><small>Deity</small><b>Lord Padmanabha, Vishnu reclining on Anantha</b></div></div>
+ <div class="body">
+  <h3>Sree Padmanabhaswamy Temple</h3>
+  <h4>About the temple</h4>
+  <p>Lord Padmanabha lies on the serpent Anantha, with Brahma seated on a lotus rising from his navel. The 18-foot idol is so large that you see it through three doors: the face, the navel and the feet. It is made from 12,008 saligram stones from the Gandaki river in Nepal, set in a special herbal compound called katusarkara yogam.</p>
+  <p>Thiruvananthapuram takes its name from the temple: the city of Lord Anantha. It is one of the 108 Divya Desams and blends Kerala and Tamil temple styles, with a tall seven-tier gopuram over the Padma Theertham tank.</p>
+  <h4>History</h4>
+  <ul class="tl">
+   <li><b>8th–9th century</b>Praised by the Tamil Alvar saints in the Divya Prabandham.</li>
+   <li><b>Around 1425</b>Venad king Veera Iravi Iravi Varma built a record room inside the temple to keep its documents.</li>
+   <li><b>1729–1750</b>King Marthanda Varma rebuilt the temple into its present form, including the Ottakkal Mandapam cut from a single rock, and reconsecrated the idol with the saligrams.</li>
+   <li><b>17 Jan 1750</b>In the Thrippadidanam ceremony, Marthanda Varma gave his whole kingdom to Padmanabha. From then on Travancore kings ruled as "Padmanabha Dasa", servants of the Lord.</li>
+   <li><b>1758</b>King Karthika Thirunal Rama Varma built the pillared Karthika Mandapam.</li>
+   <li><b>2011</b>A court-ordered inventory of the temple vaults found treasure worth billions, making it world-famous.</li>
+  </ul>
+  <h4>Don't miss</h4>
+  <ul class="miss"><li>All three views of the Lord: face, navel and feet</li><li>The Ottakkal Mandapam, the platform cut from a single stone in front of the sanctum</li><li>The gopuram reflected in the Padma Theertham tank</li></ul>
+  <div class="chips"><span>Mundu / saree only</span><span>No phones</span></div>
+  <p class="hrs">Hours: 3:30–4:45, 6:30–7, 9–10 AM; 4:30–7:20 PM</p>
+  <a class="photo" href="https://www.google.com/maps/search/?api=1&query=Sree%20Padmanabhaswamy%20Temple&query_place_id=ChIJNR3otwm7BTsR9x46IbftLx0" target="_blank" rel="noopener">See temple photos on Google Maps ↗</a>
+  <p class="credit">Image: Vishnu on Ananta, Calcutta Art Studio lithograph, 1895, via <a href="https://commons.wikimedia.org/wiki/File:Vishnu_rests_on_the_serpent_Ananta_while_Brahma_appears_within_a_lotus_flower_emitting_from_Vishnu's_navel.jpg">Wikimedia Commons</a></p>
+ </div>
+</article>
+
+</div>
+<p class="note">History is based on temple inscriptions and published sources; dates for very old events are approximate, and legends are given as tradition.</p>
+</main>
+</body>
+</html>
