@@ -88,12 +88,20 @@ a{color:inherit}
 .dmeta{color:var(--mute);margin:0 0 22px;font-size:16px}
 .dmeta b{color:var(--ink)}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));margin-bottom:28px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:96px minmax(0,1fr);overflow:hidden}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;overflow:hidden}
+.gimg{position:relative;height:300px;background:var(--deep)}
+.gimg img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block}
+.gimg .n{position:absolute;top:12px;left:12px;background:var(--gold);color:#2a1a00;font-weight:700;font-size:15px;border-radius:999px;padding:3px 12px}
+.gimg .tm{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.62);color:#fff;font-weight:600;font-size:14px;border-radius:999px;padding:3px 12px}
+.gimg .nm{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 12px;background:linear-gradient(transparent,rgba(20,4,6,.9));color:#fff}
+.gimg .nm small{display:block;font-size:13px;color:#ffd9cc}
+.gimg .nm b{font-size:21px;line-height:1.15;display:block}
+.credit{font-size:12px;color:var(--mute);margin:10px 0 0}.credit a{color:var(--mute)}
 .emb{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;padding:16px 8px;color:#fff}
 .emb svg{width:54px;height:54px}
 .emb .n{font-weight:700;font-size:15px;background:rgba(0,0,0,.28);border-radius:999px;padding:2px 10px}
 .emb .t{font-weight:700;font-size:15px;text-align:center;line-height:1.1}
-.body{padding:14px 16px 16px}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
 .body h3{font-size:21px;margin-bottom:4px}
 .god{font-weight:600;color:var(--red);margin:0 0 8px;font-size:16px}
 :root[data-theme=dark] .god{color:#ff9d8a}
@@ -102,7 +110,7 @@ a{color:inherit}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
 .chips span{background:var(--chip);color:var(--chipink);font-size:14px;font-weight:600;padding:3px 10px;border-radius:999px}
 .hrs{font-size:14px;color:var(--mute);margin:0 0 10px}
-.photo{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:15px;text-decoration:none;border:2px solid var(--red);color:var(--red);padding:8px 14px;border-radius:999px;min-height:44px}
+.photo{align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:15px;text-decoration:none;border:2px solid var(--red);color:var(--red);padding:8px 14px;border-radius:999px;min-height:44px}
 :root[data-theme=dark] .photo{color:#ff9d8a;border-color:#ff9d8a}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .photo{color:#ff9d8a;border-color:#ff9d8a}}
 .photo:hover{background:var(--red);color:#fff}
@@ -131,7 +139,7 @@ footer{padding:22px 0 40px;color:var(--mute);font-size:14px}
   <div><b>Special darshan</b><p>Special darshan tickets (₹50–₹250) at Srirangam, Meenakshi, Thiruttani and Rameswaram save hours on busy days.</p></div>
  </div>
 </div></section>
-<footer class="wrap">Opening hours are as listed on Google Maps in December 2026 and can change for festivals, especially during Margazhi month and Vaikunta Ekadasi, so check them locally the day before. The stories are traditional temple legends; priests and guides may tell other versions. Drive times are estimates.</footer>
+<footer class="wrap">Opening hours are as listed on Google Maps in December 2026 and can change for festivals, especially during Margazhi month and Vaikunta Ekadasi, so check them locally the day before. God images are classic paintings, prints and temple bronzes from Wikimedia Commons, not photos of the idols in these temples (most temples do not allow photos of the main idol). The stories are traditional temple legends; priests and guides may tell other versions. Drive times are estimates.</footer>
 
 <script>
 {
@@ -185,11 +193,42 @@ const days=[
 {tm:'6:00 AM',n:'Attukal Bhagavathy Temple',g:'Goddess Attukal Amma (Kannaki / Bhadrakali)',k:'devi',st:'Called the "Sabarimala of women". Its Attukal Pongala festival holds the Guinness record for the largest gathering of women. About 2 km from Padmanabhaswamy. Then start the drive home.',tips:['Then drive home'],h:'5 AM – 12:30 PM, 5 – 8:30 PM',lat:8.4699,lng:76.9555,pid:'ChIJq8oy_Bq7BTsRB61mYSJhcNM'}]}
 ];
 
+const W='https://commons.wikimedia.org/wiki/';
+const IMG={
+'ChIJG5fTvx-lUjoRjLPTMu7nMI4':['Murugan_by_Raja_Ravi_Varma.jpg','Raja Ravi Varma, Sri Shanmukha Subrahmanya Swami'],
+'ChIJsQOeA1HCUjoRU-1TqgShsA4':['Shiva_Parvati_Ganesha.jpg','Raja Ravi Varma, Shiva, Parvati and Ganesha on Kailas'],
+'ChIJb_2RS66sUzoRQRGblYqNEqo':['Shiva_Nataraja_Musée_Guimet_25971.jpg','Chola bronze of Nataraja, 11th century, Musée Guimet'],
+'ChIJ11_H6KisUzoR-ZoZQgcGfc0':['Shiva_PARVATI.jpg','Parvati worshipping Shiva, Datia, c. 1750–1800, LACMA'],
+'ChIJQxeRSqmsUzoRMuTwRoN8Ufo':["Vishnu_rests_on_the_serpent_Ananta_while_Brahma_appears_within_a_lotus_flower_emitting_from_Vishnu's_navel.jpg",'Vishnu on Ananta, Calcutta Art Studio lithograph, 1895'],
+'ChIJ5S75uFJQUjoRtVzrGAC98wI':['Varaha_Raja_Ravi_Varma.jpg','Varaha avatar, after Raja Ravi Varma'],
+'ChIJHyNdX9RjUzoRxr273LLGdWA':['Ganapati1.jpg','Riddhi Siddhi Ganapati, Ravi Varma Press'],
+'ChIJURnRn7LDVDoRv5zyrFLdeYQ':['Shiva_Nataraja_Musée_Guimet_25972.jpg','Chola bronze of Nataraja, 11th century, Musée Guimet'],
+'ChIJH5G6xSrVVDoRs-rNJHm5rn0':['Shiva_Nataraja,_Tamil_Nadu,_India,_Chola_dynasty,_1000s_AD,_bronze_-_Dallas_Museum_of_Art_-_DSC05064.jpg','Chola bronze of Nataraja, 11th century, Dallas Museum of Art'],
+'ChIJuwuLvRXNqjsR6rl4r1lZ1u0':['Ravi_Varma-Descent_of_Ganga.jpg','Descent of Ganga, Ravi Varma Press, c. 1910'],
+'ChIJJ481KZrNqjsRWTn3WLvBttg':['Sri_Shanmukaha_Subramania_Swami.jpg','Raja Ravi Varma, Sri Shanmukha Subrahmanya Swami'],
+'ChIJIRL-SJ-4qjsR1oRd5UDLIx0':['An_Oleograph_of_Shiva,_Parvati_and_Nandi_by_Raja_Ravi_Varma.jpg','Raja Ravi Varma, Shiva, Parvati and Nandi (oleograph)'],
+'ChIJiYz963f2qjsRbEwLpgo1fcU':["Vishnu_rests_on_the_serpent_Ananta_while_Brahma_appears_within_a_lotus_flower_emitting_from_Vishnu's_navel.jpg",'Vishnu on Ananta, Calcutta Art Studio lithograph, 1895'],
+'ChIJiQPxVCz0qjsRSSFHdxQKkRQ':['Siva-parvati-by-raja-ravi-varma.jpg','Shiva and Parvati, Ravi Varma Press lithograph'],
+'ChIJi7RXWj31qjsRH8AxCirTi9E':["Ganesh_himself_has_two_wives,_Riddhi_and_Siddhi,_as_in_this_domestic_pose_from_the_Ravi_Varma_Press,_c.1910.jpg",'Ganesha with Riddhi and Siddhi, Ravi Varma Press, c. 1910'],
+'ChIJh2nkYYTFADsRA2co5RxiNPE':['Goddess_Meenakshi_Wedding.JPG','Meenakshi Kalyanam, photo by Suresh, Madurai'],
+'ChIJH1q_Cs7PADsRGnweTdvyr2g':['Murugan_by_Raja_Ravi_Varma.jpg','Raja Ravi Varma, Sri Shanmukha Subrahmanya Swami'],
+'ChIJUZYrS4DFADsRZgiZpxfy9-o':['Vishnu_Avatars.jpg','Raja Ravi Varma, Avatars of Vishnu (lithograph)'],
+'ChIJ5cLP5Tm_ADsRDrhEhSPz0I0':["\"Garuda_Vahan_Vishnu,\"_from_the_Ravi_Varma_studio,_c.1910's_Source-_ebay,_Oct._2009.jpg",'Vishnu on Garuda, Ravi Varma studio, c. 1910'],
+'ChIJQYhzwd--ADsR00UNASSREUc':['Sri_Shanmukaha_Subramania_Swami.jpg','Raja Ravi Varma, Sri Shanmukha Subrahmanya Swami'],
+'ChIJbaxJSdzjATsRuqRKzHCr_Z8':['Shiva_as_an_ascetic.jpg','Raja Ravi Varma, Shiva as an ascetic'],
+'ChIJlRcyXujiATsRCn11gysx8VM':['Rama-Varuna.jpg','Raja Ravi Varma, Rama and Varuna'],
+'ChIJhQSJ0-XjATsRAb8O4p9XF8U':["Hanuman_fetches_the_herb-bearing_mountain,_in_a_print_from_the_Ravi_Varma_Press,_1910's.jpg",'Hanuman carrying the mountain, Ravi Varma Press, 1910s'],
+'ChIJm9l_Wi_tBDsRSPSkOa7-MoI':['Devi,_Late_Chola,_12th-13th_century_CE,_South_India,_National_Museum,_New_Delhi.jpg','Devi, late Chola bronze, National Museum, New Delhi'],
+'ChIJ5bYFjYHxBDsROYxssJK4pSs':['Raja_Ravi_Varma,_Markandeya.jpg','Raja Ravi Varma, Markandeya and Shiva'],
+'ChIJNR3otwm7BTsR9x46IbftLx0':["Vishnu_rests_on_the_serpent_Ananta_while_Brahma_appears_within_a_lotus_flower_emitting_from_Vishnu's_navel.jpg",'Vishnu on Ananta, Calcutta Art Studio lithograph, 1895'],
+'ChIJq8oy_Bq7BTsRB61mYSJhcNM':['Goddess_Bhadrakali_Worshipped_by_the_Gods-_from_a_tantric_Devi_series_-_Google_Art_Project_(cropped).jpg','Bhadrakali worshipped by the gods, Pahari, Smithsonian']};
+const fp=f=>W+'Special:FilePath/'+encodeURIComponent(f)+'?width=640';
+const fl=f=>W+'File:'+encodeURIComponent(f);
 let n=0;
 const nav=days.map((x,i)=>'<a href="#day-'+(i+1)+'">'+x.d+'</a>').join('');
 document.getElementById('nav').innerHTML=nav;
 const url=s=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.n)+'&query_place_id='+s.pid;
-document.getElementById('days').innerHTML=days.map((x,i)=>'<section class="day" id="day-'+(i+1)+'"><div class="dhead"><span class="tag">Day '+(i+1)+' · '+x.d+'</span><h2>'+x.t+'</h2></div><p class="dmeta">'+x.meta+'</p><div class="grid">'+x.s.map(s=>{n++;s.no=n;return '<article class="card"><div class="emb" style="background:'+C[s.k]+'"><span class="n">'+n+'</span><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">'+E[s.k]+'</svg><span class="t">'+s.tm+'</span></div><div class="body"><h3>'+s.n+'</h3><p class="god">Deity: '+s.g+'</p><p class="story">'+s.st+'</p><div class="chips">'+s.tips.map(t=>'<span>'+t+'</span>').join('')+'</div><p class="hrs">Hours: '+s.h+'</p><a class="photo" href="'+url(s)+'" target="_blank" rel="noopener">See photos on Google Maps ↗</a></div></article>'}).join('')+'</div></section>').join('');
+document.getElementById('days').innerHTML=days.map((x,i)=>'<section class="day" id="day-'+(i+1)+'"><div class="dhead"><span class="tag">Day '+(i+1)+' · '+x.d+'</span><h2>'+x.t+'</h2></div><p class="dmeta">'+x.meta+'</p><div class="grid">'+x.s.map(s=>{n++;s.no=n;return '<article class="card"><div class="gimg">'+(IMG[s.pid]?'<img src="'+fp(IMG[s.pid][0])+'" alt="'+s.g.replace(/"/g,'&quot;')+'" loading="lazy">':'')+'<span class="n">'+n+'</span><span class="tm">'+x.d.replace(/^\w+ /,'')+' · '+s.tm+'</span><div class="nm"><small>Deity</small><b>'+s.g+'</b></div></div><div class="body"><h3>'+s.n+'</h3><p class="story">'+s.st+'</p><div class="chips">'+s.tips.map(t=>'<span>'+t+'</span>').join('')+'</div><p class="hrs">Hours: '+s.h+'</p><a class="photo" href="'+url(s)+'" target="_blank" rel="noopener">See temple photos on Google Maps ↗</a>'+(IMG[s.pid]?'<p class="credit">Image: '+IMG[s.pid][1]+', via <a href="'+fl(IMG[s.pid][0])+'" target="_blank" rel="noopener">Wikimedia Commons</a></p>':'')+'</div></article>'}).join('')+'</div></section>').join('');
 
 /* map */
 const svg=document.getElementById('map');
