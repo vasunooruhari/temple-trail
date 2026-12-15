@@ -163,7 +163,7 @@ const map=(t,w,h,labels)=>{
  let s='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Route map for '+esc(t.title)+'">';
  s+='<polyline points="'+t.route.map(p=>X(p)+','+Y(p)).join(' ')+'" fill="none" stroke="#f4b400" stroke-width="'+(labels?4:3)+'" stroke-linejoin="round" stroke-linecap="round"/>';
  t.route.forEach((p,i)=>{const end=i===0;s+='<circle cx="'+X(p)+'" cy="'+Y(p)+'" r="'+(end?6:(p[2]?4:2.5))+'" fill="'+(end?'#fff':'#ffd6c8')+'"/>';
-  if(labels&&p[2]&&i<t.route.length-1){const sd=p[3]||(+X(p)<w*0.55?'r':'l');const tx=(+X(p)+(sd==='r'?9:sd==='l'?-9:0)),ty=(+Y(p)+(sd==='u'?(p[4]?-24:-10):(p[4]?-2:4))),an=(sd==='r'?'start':sd==='l'?'end':'middle');s+='<text x="'+tx+'" y="'+ty+'" text-anchor="'+an+'" font-size="14" font-weight="600" fill="#fff" font-family="Hind Madurai,sans-serif">'+esc(p[2])+'</text>';if(p[4])s+='<text x="'+tx+'" y="'+(ty+14)+'" text-anchor="'+an+'" font-size="11.5" font-weight="600" fill="#f4b400" font-family="Hind Madurai,sans-serif">'+esc(p[4])+'</text>'}});
+  if(labels&&p[2]&&i<t.route.length-1){const sd=p[3]||(+X(p)<w*0.55?'r':'l');const tx=(+X(p)+(sd==='r'?9:sd==='l'?-9:0)),ty=(+Y(p)+(sd==='u'?(p[4]?-24:-10):(p[4]?-2:4))),an=(sd==='r'?'start':sd==='l'?'end':'middle');s+='<text x="'+tx+'" y="'+ty+'" text-anchor="'+an+'" font-size="14" font-weight="600" fill="#fff" stroke="#4f0810" stroke-width="4" stroke-linejoin="round" paint-order="stroke" font-family="Hind Madurai,sans-serif">'+esc(p[2])+'</text>';if(p[4])s+='<text x="'+tx+'" y="'+(ty+14)+'" text-anchor="'+an+'" font-size="11.5" font-weight="700" fill="#f4b400" stroke="#4f0810" stroke-width="4" stroke-linejoin="round" paint-order="stroke" font-family="Hind Madurai,sans-serif">'+esc(p[4])+'</text>'}});
  return s+'</svg>'};
 
 /* hero: next trip */
