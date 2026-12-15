@@ -106,6 +106,17 @@ a{color:inherit}
 .god{font-weight:600;color:var(--red);margin:0 0 8px;font-size:16px}
 :root[data-theme=dark] .god{color:#ff9d8a}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .god{color:#ff9d8a}}
+.more{margin:4px 0 6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.more summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;font-weight:700;font-size:16px;color:var(--red)}
+.more summary::-webkit-details-marker{display:none}
+.more summary .lbl::before{content:"About, history & what to see"}
+.more[open] summary .lbl::before{content:"Show less"}
+.more summary svg{width:26px;height:26px;flex:none;border-radius:50%;background:var(--chip);color:var(--chipink);padding:3px;transition:transform .2s}
+.more[open] summary svg{transform:rotate(180deg)}
+.more summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.more[open]{padding-bottom:6px}
+:root[data-theme=dark] .more summary{color:#ff9d8a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .more summary{color:#ff9d8a}}
 .body h4{font-size:15px;color:var(--red);margin:16px 0 8px;font-weight:700}
 :root[data-theme=dark] .body h4{color:#ff9d8a}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .body h4{color:#ff9d8a}}
@@ -239,7 +250,7 @@ let n=0;
 const nav=days.map((x,i)=>'<a href="#day-'+(i+1)+'">'+x.d+'</a>').join('');
 document.getElementById('nav').innerHTML=nav;
 const url=s=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.n)+'&query_place_id='+s.pid;
-document.getElementById('days').innerHTML=days.map((x,i)=>'<section class="day" id="day-'+(i+1)+'"><div class="dhead"><span class="tag">Day '+(i+1)+' · '+x.d+'</span><h2>'+x.t+'</h2></div><p class="dmeta">'+x.meta+'</p><div class="grid">'+x.s.map(s=>{n++;s.no=n;return '<article class="card"><div class="gimg">'+(IMG[s.pid]?'<img src="'+fp(IMG[s.pid][0])+'" alt="'+s.g.replace(/"/g,'&quot;')+'" loading="lazy">':'')+'<span class="n">'+n+'</span><span class="tm">'+x.d.replace(/^\w+ /,'')+' · '+s.tm+'</span><div class="nm"><small>Deity</small><b>'+s.g+'</b></div></div><div class="body"><h3>'+s.n+'</h3>'+(MORE[s.pid]?'<h4>About the temple</h4>'+MORE[s.pid].a.map(t=>'<p class="story">'+esc(t)+'</p>').join('')+'<h4>History</h4><ul class="tl">'+MORE[s.pid].h.map(h=>'<li><b>'+esc(h[0])+'</b>'+esc(h[1])+'</li>').join('')+'</ul><h4>Don&#39;t miss</h4><ul class="miss">'+MORE[s.pid].m.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'<p class="story">'+s.st+'</p>')+'<div class="chips">'+s.tips.map(t=>'<span>'+t+'</span>').join('')+'</div><p class="hrs">Hours: '+s.h+'</p><a class="photo" href="'+url(s)+'" target="_blank" rel="noopener">See temple photos on Google Maps ↗</a>'+(IMG[s.pid]?'<p class="credit">Image: '+IMG[s.pid][1]+', via <a href="'+fl(IMG[s.pid][0])+'" target="_blank" rel="noopener">Wikimedia Commons</a></p>':'')+'</div></article>'}).join('')+'</div></section>').join('');
+document.getElementById('days').innerHTML=days.map((x,i)=>'<section class="day" id="day-'+(i+1)+'"><div class="dhead"><span class="tag">Day '+(i+1)+' · '+x.d+'</span><h2>'+x.t+'</h2></div><p class="dmeta">'+x.meta+'</p><div class="grid">'+x.s.map(s=>{n++;s.no=n;return '<article class="card"><div class="gimg">'+(IMG[s.pid]?'<img src="'+fp(IMG[s.pid][0])+'" alt="'+s.g.replace(/"/g,'&quot;')+'" loading="lazy">':'')+'<span class="n">'+n+'</span><span class="tm">'+x.d.replace(/^\w+ /,'')+' · '+s.tm+'</span><div class="nm"><small>Deity</small><b>'+s.g+'</b></div></div><div class="body"><h3>'+s.n+'</h3><p class="story">'+s.st+'</p>'+(MORE[s.pid]?'<details class="more"><summary><span class="lbl"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><h4>About the temple</h4>'+MORE[s.pid].a.map(t=>'<p class="story">'+esc(t)+'</p>').join('')+'<h4>History</h4><ul class="tl">'+MORE[s.pid].h.map(h=>'<li><b>'+esc(h[0])+'</b>'+esc(h[1])+'</li>').join('')+'</ul><h4>Don&#39;t miss</h4><ul class="miss">'+MORE[s.pid].m.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></details>':'')+'<div class="chips">'+s.tips.map(t=>'<span>'+t+'</span>').join('')+'</div><p class="hrs">Hours: '+s.h+'</p><a class="photo" href="'+url(s)+'" target="_blank" rel="noopener">See temple photos on Google Maps ↗</a>'+(IMG[s.pid]?'<p class="credit">Image: '+IMG[s.pid][1]+', via <a href="'+fl(IMG[s.pid][0])+'" target="_blank" rel="noopener">Wikimedia Commons</a></p>':'')+'</div></article>'}).join('')+'</div></section>').join('');
 
 /* map */
 const svg=document.getElementById('map');
