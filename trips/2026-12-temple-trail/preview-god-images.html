@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview: temple cards with god images</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Madurai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170d0b);--ink:light-dark(#2a1210,#f6e9e2);--mute:light-dark(#6e4f48,#c8aea5);--red:light-dark(#b3121f,#5e0b12);--deep:light-dark(#7a0c16,#3d070c);--gold:#f4b400;--line:light-dark(#f0dcd4,#3a2420);--card:light-dark(#fff7f2,#21130f);--chip:light-dark(#fde9b0,#4a3608);--chipink:light-dark(#5a3d00,#ffe08a);--acc:light-dark(#b3121f,#ff9d8a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hind Madurai",system-ui,sans-serif}
+h1,h2,h3{line-height:1.08;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{background:var(--red);color:#fff;padding:26px 0}
+.top h1{font-size:clamp(26px,4vw,36px)}
+.top p{margin:6px 0 0;color:#ffe2d6}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));padding:28px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.god{position:relative;background:var(--deep);height:300px}
+.god img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+.god .n{position:absolute;top:12px;left:12px;background:var(--gold);color:#2a1a00;font-weight:700;font-size:15px;border-radius:999px;padding:3px 12px}
+.god .tm{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.6);color:#fff;font-weight:600;font-size:14px;border-radius:999px;padding:3px 12px}
+.god .nm{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 12px;background:linear-gradient(transparent,rgba(20,4,6,.88));color:#fff}
+.god .nm small{display:block;font-size:13px;color:#ffd9cc}
+.god .nm b{font-size:22px;line-height:1.1}
+.body{padding:14px 16px 16px}
+.body h3{font-size:21px;margin-bottom:8px}
+.body p{margin:0 0 10px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.chips span{background:var(--chip);color:var(--chipink);font-size:14px;font-weight:600;padding:3px 10px;border-radius:999px}
+.hrs{font-size:14px;color:var(--mute)}
+.credit{font-size:12px;color:var(--mute);margin:8px 0 0}
+.credit a{color:var(--mute)}
+.note{color:var(--mute);font-size:15px;padding:0 0 32px;max-width:60em}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><h1>Preview: temple cards with god images</h1><p>Three sample cards. If you like this, every temple in the full plan gets one.</p></div></header>
+<main class="wrap">
+<div class="grid">
+
+<article class="card">
+ <div class="god"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Murugan_by_Raja_Ravi_Varma.jpg?width=600" alt="Painting of Lord Murugan with Valli and Deivanai on his peacock, by Raja Ravi Varma" loading="lazy">
+  <span class="n">1</span><span class="tm">18 Dec · 3:30 PM</span>
+  <div class="nm"><small>Deity</small><b>Lord Murugan (Subramaniya Swamy)</b></div></div>
+ <div class="body"><h3>Thiruttani Murugan Temple</h3>
+  <p>The 5th of Murugan's six Arupadai Veedu. Murugan is said to have rested here, his anger calmed, after defeating Surapadman, and it is where he married Valli.</p>
+  <div class="chips"><span>Special darshan ticket</span><span>Hilltop, drive up</span></div>
+  <div class="hrs">Open 6 AM – 8:30 PM</div>
+  <p class="credit">Image: Raja Ravi Varma, Sri Shanmukha Subrahmanya Swami (public domain), via <a href="https://commons.wikimedia.org/wiki/File:Murugan_by_Raja_Ravi_Varma.jpg">Wikimedia Commons</a></p></div>
+</article>
+
+<article class="card">
+ <div class="god"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Shiva_Nataraja_Mus%C3%A9e_Guimet_25972.jpg?width=600" alt="Chola bronze of Shiva Nataraja dancing in a ring of flames" loading="lazy">
+  <span class="n">8</span><span class="tm">20 Dec · 6:00 AM</span>
+  <div class="nm"><small>Deity</small><b>Lord Shiva as Nataraja</b></div></div>
+ <div class="body"><h3>Thillai Nataraja Temple, Chidambaram</h3>
+  <p>Shiva as the cosmic dancer. Behind a curtain in the golden-roofed Chit Sabha is the "Chidambara Rahasyam", an empty space standing for the formless God.</p>
+  <div class="chips"><span>No phones inside</span><span>Space element</span></div>
+  <div class="hrs">6 AM – 12 PM, 5 – 10 PM</div>
+  <p class="credit">Image: Chola bronze, 11th century, Musée Guimet (public domain), via <a href="https://commons.wikimedia.org/wiki/File:Shiva_Nataraja_Mus%C3%A9e_Guimet_25972.jpg">Wikimedia Commons</a></p></div>
+</article>
+
+<article class="card">
+ <div class="god"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Vishnu_rests_on_the_serpent_Ananta_while_Brahma_appears_within_a_lotus_flower_emitting_from_Vishnu's_navel.jpg?width=600" alt="Painting of Lord Vishnu reclining on the serpent Ananta with Brahma on a lotus from his navel" loading="lazy">
+  <span class="n">26</span><span class="tm">25 Dec · 3:30 AM</span>
+  <div class="nm"><small>Deity</small><b>Lord Padmanabha (Vishnu on Anantha)</b></div></div>
+ <div class="body"><h3>Sree Padmanabhaswamy Temple</h3>
+  <p>He is seen through three doors: his face, his navel with Brahma on a lotus, and his feet. One of the 108 Divya Desams; the city is named after him.</p>
+  <div class="chips"><span>Mundu / saree only</span><span>No phones</span></div>
+  <div class="hrs">3:30–4:45, 6:30–7, 9–10 AM; 4:30–7:20 PM</div>
+  <p class="credit">Image: Calcutta Art Studio lithograph, 1895 (public domain), via <a href="https://commons.wikimedia.org/wiki/File:Vishnu_rests_on_the_serpent_Ananta_while_Brahma_appears_within_a_lotus_flower_emitting_from_Vishnu's_navel.jpg">Wikimedia Commons</a></p></div>
+</article>
+
+</div>
+<p class="note">These are classic paintings and temple bronzes of each god, not photos of the idols inside these temples. Most of these temples don't allow photos of the main idol, so there are no free photos of them to use.</p>
+</main>
+</body>
+</html>
