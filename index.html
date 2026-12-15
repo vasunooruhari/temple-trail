@@ -30,10 +30,9 @@ html{scroll-padding-top:24px;scroll-behavior:smooth}
 @media(min-width:820px){.next{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
 .ninfo{padding:26px 26px 24px;display:flex;flex-direction:column;gap:14px}
 .kick{font-size:15px;color:#ffd9cc;font-weight:600}
-.count{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.count b{font-size:clamp(64px,11vw,104px);line-height:.85;color:var(--gold)}
-.count span{color:#ffd9cc;font-size:17px}
-.next h2{font-size:clamp(26px,3.6vw,36px)}
+.next p.dates{font-size:clamp(22px,3vw,28px);font-weight:700;color:var(--gold);line-height:1.1}
+.kick{background:rgba(255,255,255,.12);align-self:flex-start;padding:4px 12px;border-radius:999px}
+.next h2{font-size:clamp(30px,4.4vw,44px)}
 .next p{margin:0;color:#ffe2d6}
 .go{align-self:flex-start;background:var(--gold);color:#2a1a00;font-weight:700;padding:12px 22px;border-radius:999px;min-height:44px}
 .next:hover .go,.next:focus-visible .go{background:#fff}
@@ -190,9 +189,8 @@ const map=(t,w,h,labels)=>{
 const up=trips.filter(t=>status(t)!=='past').sort((a,b)=>P(a.start)-P(b.start));
 const nx=document.getElementById('next');
 if(up.length){const t=up[0],s=status(t);const n=Math.round((P(t.start)-today)/DAY);
- const big=s==='now'?'Day '+(Math.round((today-P(t.start))/DAY)+1):n;
- const lab=s==='now'?'of '+len(t)+', you are on the road':(n===1?'day to go':'days to go');
- nx.innerHTML='<a class="next" href="'+esc(t.url||'#'+t.id)+'"><div class="ninfo"><span class="kick">'+(s==='now'?'Happening now':'Next trip')+'</span><div class="count"><b>'+big+'</b><span>'+lab+'</span></div><h2>'+esc(t.title)+'</h2><p>'+range(t)+' · '+len(t)+' days · from '+esc(t.from)+' · '+esc(t.mode)+'</p><span class="go">Open plan →</span></div><div class="nmap">'+map(t,440,440,true)+'</div></a>'}
+ const when=s==='now'?'Day '+(Math.round((today-P(t.start))/DAY)+1)+' of '+len(t)+', on the road now':(n===0?'Starts today':n===1?'Starts tomorrow':'Starts in '+n+' days');
+ nx.innerHTML='<a class="next" href="'+esc(t.url||'#'+t.id)+'"><div class="ninfo"><span class="kick">'+(s==='now'?'Happening now':'Next trip')+' · '+when+'</span><h2>'+esc(t.title)+'</h2><p class="dates">'+range(t)+'</p><p>'+len(t)+' days · from '+esc(t.from)+' · '+esc(t.mode)+(t.note?' · '+esc(t.note):'')+'</p><span class="go">Open plan →</span></div><div class="nmap">'+map(t,440,440,true)+'</div></a>'}
 else nx.innerHTML='<div class="next"><div class="ninfo"><span class="kick">Next trip</span><h2>Nothing planned yet</h2><p>Time to plan the next one.</p></div></div>';
 
 const nPast=trips.filter(t=>status(t)==='past').length;
