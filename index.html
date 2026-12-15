@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hari's trips</title>
-<meta name="claude:search" content="A personal travel home page with every trip on a timeline grouped by year and month, a full-year calendar with travel days highlighted, mini route maps and a day-by-day list of where each trip goes. Upcoming trips show a countdown and past trips are marked done. Bold vermilion and turmeric colours, like a travel journal or trip log.">
+<meta name="claude:search" content="A personal travel home page with every trip on a timeline grouped by year and month, mini route maps and a day-by-day list of where each trip goes. Upcoming trips show when they start and past trips are marked done. Bold vermilion and turmeric colours, like a travel journal or trip log.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Madurai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -49,32 +49,6 @@ html{scroll-padding-top:24px;scroll-behavior:smooth}
  <div class="stats" id="stats"></div>
 </div></header>
 
-<style>
-.cal{padding:36px 0 8px}
-.cal h2{font-size:clamp(26px,4vw,36px);margin-bottom:4px}
-.cal .sub{color:var(--mute);margin:0 0 18px}
-.yr{margin-bottom:26px}
-.yr h3{font-size:20px;margin:0 0 10px}
-.grid{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 8px;align-items:center}
-.ml{font-size:13px;font-weight:600;color:var(--mute)}
-.row{display:grid;grid-template-columns:repeat(31,minmax(0,1fr));gap:2px}
-.c{aspect-ratio:1;border-radius:3px;background:var(--cell);display:block;border:0;padding:0}
-.c.x{visibility:hidden}
-.c.t{background:var(--gold);cursor:pointer}
-.c.t.past{background:color-mix(in srgb,var(--gold) 45%,var(--cell))}
-.c.now{outline:2px solid var(--acc);outline-offset:1px}
-.c.t:hover,.c.t:focus-visible{background:var(--red);outline:none}
-.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:12px}
-.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.tip{font-size:14px;color:var(--mute);min-height:22px;margin-top:6px}
-</style>
-<section class="cal wrap">
- <h2>Year at a glance</h2>
- <p class="sub">Every square is a day; travel days are highlighted. Tap one to jump to that trip.</p>
- <div id="cal"></div>
- <div class="key"><span><i style="background:var(--gold)"></i>Upcoming travel day</span><span><i style="background:color-mix(in srgb,var(--gold) 45%,var(--cell))"></i>Past travel day</span><span><i style="outline:2px solid var(--acc);background:var(--cell)"></i>Today</span></div>
- <div class="tip" id="tip" aria-live="polite"></div>
-</section>
 
 <style>
 .bar{position:static;background:var(--bg);border-block:1px solid var(--line);z-index:5}
@@ -197,17 +171,6 @@ const nPast=trips.filter(t=>status(t)==='past').length;
 const nDays=trips.reduce((s,t)=>s+len(t),0);
 const places=new Set();trips.forEach(t=>t.days.forEach(d=>d[1].split('→').forEach(x=>places.add(x.trim()))));
 document.getElementById('stats').innerHTML=[[trips.length,trips.length===1?'trip':'trips'],[trips.length-nPast,'upcoming'],[nDays,'days on the road'],[places.size,'places']].map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
-
-/* year calendar */
-const dayMap={};trips.forEach(t=>t.days.forEach((d,i)=>{dayMap[d[0]]={t,i,where:d[1]}}));
-const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const yset=new Set(trips.map(t=>P(t.start).getFullYear()));yset.add(today.getFullYear());
-document.getElementById('cal').innerHTML=[...yset].sort((a,b)=>b-a).map(y=>'<div class="yr"><h3>'+y+'</h3><div class="grid">'+MON.map((m,mi)=>{const n=new Date(y,mi+1,0).getDate();let r='';for(let d=1;d<=31;d++){if(d>n){r+='<i class="c x"></i>';continue}const dt=new Date(y,mi,d),k=iso(dt),hit=dayMap[k];const cls='c'+(hit?' t'+(dt<today?' past':''):'')+(+dt===+today?' now':'');
- r+=hit?'<button class="'+cls+'" data-k="'+k+'" aria-label="'+d+' '+m+': '+esc(hit.t.title)+', day '+(hit.i+1)+'"></button>':'<i class="'+cls+'" title="'+d+' '+m+'"></i>'}
- return '<span class="ml">'+m.slice(0,3)+'</span><div class="row">'+r+'</div>'}).join('')+'</div></div>').join('');
-const tip=document.getElementById('tip');
-document.getElementById('cal').addEventListener('mouseover',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){const h=dayMap[k];tip.textContent=fmt(P(k))+' · '+h.t.title+' · Day '+(h.i+1)+': '+h.where}});
-document.getElementById('cal').addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;const h=dayMap[k];tip.textContent=fmt(P(k))+' · '+h.t.title+' · Day '+(h.i+1)+': '+h.where;setFilter('all');const el=document.getElementById(h.t.id+'-d'+h.i)||document.getElementById(h.t.id);if(el)el.scrollIntoView({block:'center'})});
 
 /* timeline */
 const card=t=>{const s=status(t);const lab={up:'Upcoming',now:'On the trip now',past:'Completed'}[s];
